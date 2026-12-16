@@ -1,0 +1,7 @@
+{
+ "_说明": "只给图片机用。开启心跳/完成记录，图片看板才能看到产出；instance_name 留空表示用主机名。",
+ "runtime": {
+  "instance_name": "",
+  "monitor": { "enabled": true }
+ }
+}

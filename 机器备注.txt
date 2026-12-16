@@ -1,0 +1,10 @@
+﻿# 机器备注：一行一台，格式  实例名=备注
+# 改完保存，看板 15 秒内自动生效
+#
+DESKTOP-QGAONLM=海珊
+DESKTOP-QJ98AIE=小卢
+PC-2=钦翰2号机
+DESKTOP-U9INRP9=钦翰主机
+DESKTOP-KJO5BR8=彭丹
+DESKTOP-67BHL7Q=光耀
+WIN-6HNO4EINIR1=钦翰辅机

@@ -1,0 +1,124 @@
+{
+  "api": {
+    "base": "https://junbo-cy.jetmobo.com/api/video-processing/tasks",
+    "claim_path": "/claim",
+    "complete_path": "/complete",
+    "fail_path": "/fail",
+    "token": "",
+    "timeout": 20,
+    "poll_interval": 5,
+    "max_backoff": 120,
+    "claim_type": "image",
+    "upload_enabled": false,
+    "upload_path": "/upload",
+    "upload_field": "file",
+    "upload_timeout": 300
+  },
+  "comfy": {
+    "url": "http://127.0.0.1:8188",
+    "workflow": "",
+    "output_dir": "__COMFY_ROOT__\\ComfyUI\\output",
+    "watch_dirs": [],
+    "prompt_node_id": "",
+    "prompt_field": "text",
+    "seed_node_id": "",
+    "randomize_seed": false,
+    "timeout": 900,
+    "poll_interval": 3,
+    "convert": {
+      "drop_node_types": [
+        "PreviewImage"
+      ]
+    },
+    "category_as_name": false,
+    "name_node_id": "",
+    "name_field": "name",
+    "delete_source_after_move": false
+  },
+  "image": {
+    "inbox_dir": "tmp\\incoming",
+    "default_workflow": "横版",
+    "max_count": 4,
+    "timeout": 900,
+    "category_keywords": {
+      "横": "横版",
+      "横版": "横版",
+      "海报": "横版",
+      "竖": "竖版",
+      "竖版": "竖版",
+      "竖屏": "竖版"
+    },
+    "workflows": {
+      "横版": {
+        "file": "api_workflows\\moss_img_h_api.json",
+        "prompt_node": "227",
+        "negative_node": "228",
+        "save_node": "236",
+        "seed_nodes": [
+          "230"
+        ],
+        "batch_node": "221",
+        "prompt_field": "text",
+        "seed_field": "seed"
+      },
+      "竖版": {
+        "file": "api_workflows\\moss_img_v_api.json",
+        "prompt_node": "25",
+        "negative_node": "26",
+        "save_node": "235",
+        "seed_nodes": [
+          "20"
+        ],
+        "batch_node": "22",
+        "prompt_field": "text",
+        "seed_field": "seed"
+      }
+    }
+  },
+  "nas": {
+    "root": "\\\\192.168.202.11\\设计素材交付专用\\素材Agent\\元素库\\图片区",
+    "public_url_prefix": "",
+    "http_share": {
+      "enabled": false,
+      "host": "",
+      "port": 9001,
+      "path_prefix": "/nas-images"
+    },
+    "default_category": "未分类",
+    "verify_size": true,
+    "retries": 3,
+    "callback_mode": "path"
+  },
+  "runtime": {
+    "kind": "image",
+    "dashboard_enabled": false,
+    "instance_name": "__INSTANCE__",
+    "comfy_root": "__COMFY_ROOT__",
+    "monitor": {
+      "enabled": true,
+      "dir": "\\\\192.168.202.11\\设计素材交付专用\\素材Agent\\_监控",
+      "interval": 10
+    },
+    "comfy_args": [
+      "--listen",
+      "--preview-method",
+      "none"
+    ],
+    "log_dir": "logs",
+    "state_dir": "state",
+    "work_dir": "tmp",
+    "keep_local_copy": false,
+    "log_level": "INFO"
+  },
+  "queue": {
+    "pending_api": "https://junbo-cy.jetmobo.com/api/video-processing/tasks/stats",
+    "pending_field": "pending"
+  },
+  "notify": {
+    "feishu_webhook": "https://open.feishu.cn/open-apis/bot/v2/hook/93844a29-f225-49ec-b171-c444687ed72f",
+    "enabled": false,
+    "fail_alert": true,
+    "per_task": false,
+    "daily_at": "20:00"
+  }
+}

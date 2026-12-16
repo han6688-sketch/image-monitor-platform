@@ -1,0 +1,291 @@
+{
+  "16": {
+    "inputs": {
+      "seed": [
+        "20",
+        0
+      ],
+      "steps": 25,
+      "cfg": 2.5,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "30",
+        0
+      ],
+      "positive": [
+        "25",
+        0
+      ],
+      "negative": [
+        "26",
+        0
+      ],
+      "latent_image": [
+        "22",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "K采样器",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "19": {
+    "inputs": {
+      "aspect_ratio": "9:16 (Portrait Widescreen)",
+      "megapixels": 1,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "分辨率选择器",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "20": {
+    "inputs": {
+      "seed": 95332785585347
+    },
+    "class_type": "Seed (rgthree)",
+    "_meta": {
+      "title": "Seed (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "aux_id": "rgthree/rgthree-comfy",
+      "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+    }
+  },
+  "22": {
+    "inputs": {
+      "width": [
+        "19",
+        0
+      ],
+      "height": [
+        "19",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "空Latent图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "23": {
+    "inputs": {
+      "samples": [
+        "16",
+        0
+      ],
+      "vae": [
+        "27",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "25": {
+    "inputs": {
+      "text": "竖版商业海报设计，冬日温馨扁平手绘童趣绘本插画风，带有细腻的水彩纸张肌理。画面上下二分弧形构图。上半部分为雪景节日背景，浅蓝色晴朗天空上方绽放着三朵红黄蓝细线礼花烟花，两侧覆盖厚厚白雪的翠绿松树间拉着一串彩色三角形节日彩旗。画面中央偏上，雪地上站着一个圆滚滚微笑的白色大雪人，雪人有着弯弯的笑眼、胡萝卜鼻子、两条树枝手臂、两颗黑色圆纽扣，脖子上围着一条带流苏的鲜红色针织长围巾；左侧一个短棕发可爱Q版小男孩正欢快地跑上前紧紧抱住雪人，他头戴明黄色针织毛线帽、围着红色长围巾、身穿亮蓝色冬装棉服、浅灰色长裤和带毛边的驼色雪地靴，闭着眼睛灿烂大笑，脸颊红扑扑的。画面下半部分以一道平滑的向上弧线分隔，为干净的天蓝色纯色背景底板。底板上方居中排列一行白色粗体黑体主标题“为自己和家人增加保障”，下方紧跟一条白色细横线分隔线，再往下一行稍小的白色粗体副标题“点亮生活希望之光”。最下方垂直整齐排列四个白色圆角胶囊形标签框，每个标签左侧带一个蓝色小三角形向右箭头图标，标签内依次居中显示深灰蓝色黑体字：“为幸福生活巩固保障”、“投保条件0~70岁”、“大病小病均可保障(责任内)”、“有无社保均可办理(责任内)”。整体色调明快温暖、充满节日温情，商业广告海报质感，高清细节。",
+      "clip": [
+        "29",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "提示词",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "26": {
+    "inputs": {
+      "text": "worst quality, bad anatomy, watermark, jpeg artifact, amputee, severed hands, severed feet, twisted arms, twisted legs, multiple arms, multiple fingers, multiple thighs, oily skin.",
+      "clip": [
+        "29",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "负面提示词",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "27": {
+    "inputs": {
+      "vae_name": "flux2-vae_small.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "28": {
+    "inputs": {
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "29": {
+    "inputs": {
+      "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+      "type": "moss_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "30": {
+    "inputs": {
+      "warmup_steps": 7,
+      "detail_guard_steps": 1,
+      "tail_actual_steps": 1,
+      "post_guard_horizon_cap": 2,
+      "window_size": 2,
+      "flex_window": 0.5,
+      "cache_device": "main_device",
+      "error_tolerance": 1,
+      "debug": false,
+      "warn_unverified_sampler": false,
+      "model": [
+        "110",
+        0
+      ]
+    },
+    "class_type": "SpectrumMOSSImageAdaptive",
+    "_meta": {
+      "title": "Spectrum MOSS-25/2.5/er_sde/simple",
+      "aux_id": "Rkkss/ComfyUI-Spectrum-MOSS",
+      "ver": "1e5eb359160b50be02ff95d1a93f22af2947888c"
+    }
+  },
+  "109": {
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "28",
+        0
+      ]
+    },
+    "class_type": "ModelAttentionBackend",
+    "_meta": {
+      "title": "模型注意力后端",
+      "cnr_id": "comfy-core",
+      "ver": "0.42.0"
+    }
+  },
+  "110": {
+    "inputs": {
+      "double_layers": "",
+      "single_layers": "22",
+      "start_percent": 0,
+      "end_percent": 1,
+      "model": [
+        "109",
+        0
+      ]
+    },
+    "class_type": "SkipLayerGuidanceDiTSimple",
+    "_meta": {
+      "title": "跳过层引导",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.0"
+    }
+  },
+  "208": {
+    "inputs": {
+      "anything": [
+        "23",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "清理显存占用",
+      "cnr_id": "comfyui-easy-use",
+      "aux_id": "yolain/ComfyUI-Easy-Use",
+      "ver": "f141539dfea4e69ac742967d5380cf97d60c007d"
+    }
+  },
+  "209": {
+    "inputs": {
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled",
+      "images": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "easy imageScaleDown",
+    "_meta": {
+      "title": "图像缩小",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "b6deb5f5155fd400b20cce7f8644a61efdcbe098"
+    }
+  },
+  "237": {
+    "inputs": {
+      "images": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "预览图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.2"
+    }
+  },
+  "239": {
+    "inputs": {
+      "name": "",
+      "output_dir": "\\\\192.168.202.11\\设计素材交付专用\\素材Agent\\元素库\\图片区",
+      "folder_mode": "按名字建子文件夹（同名归到一起）",
+      "naming": "序号（0001.png）",
+      "format": "jpg",
+      "quality": 95,
+      "index_padding": 4,
+      "auto_index": true,
+      "start_index": 1,
+      "name_prefix": "",
+      "name_suffix": "",
+      "images": [
+        "209",
+        0
+      ]
+    },
+    "class_type": "SaveImagesByName",
+    "_meta": {
+      "title": "保存图片（按名字建文件夹+序号）"
+    }
+  }
+}

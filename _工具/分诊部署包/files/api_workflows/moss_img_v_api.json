@@ -1,0 +1,302 @@
+{
+  "16": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": [
+        "20",
+        0
+      ],
+      "steps": 25,
+      "cfg": 2.5,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "30",
+        0
+      ],
+      "positive": [
+        "25",
+        0
+      ],
+      "negative": [
+        "26",
+        0
+      ],
+      "latent_image": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "19": {
+    "class_type": "ResolutionSelector",
+    "inputs": {
+      "aspect_ratio": "9:16 (Portrait Widescreen)",
+      "megapixels": 1,
+      "multiple": 16
+    },
+    "_meta": {
+      "title": "ResolutionSelector"
+    }
+  },
+  "20": {
+    "class_type": "Seed (rgthree)",
+    "inputs": {
+      "seed": 95332785585347
+    },
+    "_meta": {
+      "title": "Seed (rgthree)"
+    }
+  },
+  "22": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": [
+        "19",
+        0
+      ],
+      "height": [
+        "19",
+        1
+      ],
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "EmptyLatentImage"
+    }
+  },
+  "25": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "胶片摄影，镜头语言，淡彩，暗调，氛围低光，个性视角，奇妙融合意境，一位美人，真人，有着倾国倾城之貌、皮肤白皙嫩滑， 仿Bjd风格，头上戴着繁华的饰品，清冷感，有洛丽塔支离破碎感， 透光感，玻璃感，洛丽塔御姐范，深色色系，微微一笑，精美繁复服饰配饰，神秘，梦核，高级。高级，烟雾朦胧美，明亮，高颜值，高对比度，虚焦，既视感，情绪氛围感拉满，暗朦，光朦，粒子高噪点，胶片颗粒质感，层次丰富，写意，朦胧美学，光的美学，lomo效果，超现实，高级感，杰作",
+      "clip": [
+        "29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "提示词"
+    }
+  },
+  "26": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "worst quality, bad anatomy, watermark, jpeg artifact, amputee, severed hands, severed feet, twisted arms, twisted legs, multiple arms, multiple fingers, multiple thighs, oily skin.",
+      "clip": [
+        "29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "负面提示词"
+    }
+  },
+  "27": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae_small.safetensors"
+    },
+    "_meta": {
+      "title": "VAELoader"
+    }
+  },
+  "28": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "UNETLoader"
+    }
+  },
+  "29": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+      "type": "moss_image",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "CLIPLoader"
+    }
+  },
+  "30": {
+    "class_type": "SpectrumMOSSImageAdaptive",
+    "inputs": {
+      "warmup_steps": 7,
+      "detail_guard_steps": 1,
+      "tail_actual_steps": 1,
+      "post_guard_horizon_cap": 2,
+      "window_size": 2,
+      "flex_window": 0.5,
+      "cache_device": "main_device",
+      "error_tolerance": 1,
+      "debug": false,
+      "warn_unverified_sampler": false,
+      "model": [
+        "110",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Spectrum MOSS-25/2.5/er_sde/simple"
+    }
+  },
+  "63": {
+    "class_type": "KSamplerAdvanced",
+    "inputs": {
+      "add_noise": "enable",
+      "noise_seed": [
+        "120",
+        0
+      ],
+      "steps": 25,
+      "cfg": 2.5,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "start_at_step": 8,
+      "end_at_step": 25,
+      "return_with_leftover_noise": "disable",
+      "model": [
+        "110",
+        0
+      ],
+      "positive": [
+        "25",
+        0
+      ],
+      "negative": [
+        "26",
+        0
+      ],
+      "latent_image": [
+        "64",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "KSamplerAdvanced"
+    }
+  },
+  "64": {
+    "class_type": "LatentUpscaleBy",
+    "inputs": {
+      "upscale_method": "bicubic",
+      "scale_by": 1.5,
+      "samples": [
+        "16",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "LatentUpscaleBy"
+    }
+  },
+  "65": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "63",
+        0
+      ],
+      "vae": [
+        "27",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAEDecode"
+    }
+  },
+  "67": {
+    "class_type": "ImageSmartSharpen+",
+    "inputs": {
+      "noise_radius": 7,
+      "preserve_edges": 0.75,
+      "sharpen": 5,
+      "ratio": 0.5,
+      "image": [
+        "65",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ImageSmartSharpen+"
+    }
+  },
+  "109": {
+    "class_type": "ModelAttentionBackend",
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "28",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ModelAttentionBackend"
+    }
+  },
+  "110": {
+    "class_type": "SkipLayerGuidanceDiTSimple",
+    "inputs": {
+      "double_layers": "",
+      "single_layers": "22",
+      "start_percent": 0,
+      "end_percent": 1,
+      "model": [
+        "109",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "跳过层引导"
+    }
+  },
+  "120": {
+    "class_type": "Seed (rgthree)",
+    "inputs": {
+      "seed": -1
+    },
+    "_meta": {
+      "title": "Seed (rgthree)"
+    }
+  },
+  "209": {
+    "class_type": "easy imageScaleDown",
+    "inputs": {
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled",
+      "images": [
+        "67",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "easy imageScaleDown"
+    }
+  },
+  "235": {
+    "class_type": "SaveImageFree",
+    "inputs": {
+      "output_path": "\\\\192.168.202.11\\设计素材交付专用\\素材Agent\\元素库\\图片区",
+      "filename_prefix": "Image",
+      "format": "jpg",
+      "max_size_kb": 350,
+      "include_date": true,
+      "images": [
+        "209",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "SaveImageFree"
+    }
+  }
+}

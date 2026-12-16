@@ -1,0 +1,49 @@
+ComfyUI 节点安装包：保存图片（按名字建文件夹 + 序号）
+=====================================================
+
+为什么需要它
+------------
+工作流里用了 SaveImagesByName 这个节点，但某些电脑的 ComfyUI 没装，
+一跑就报「缺少节点 SaveImagesByName」，3 秒内必失败。
+
+这个包就是把这个节点补到那台电脑上。
+
+怎么用（每台需要装的电脑各跑一次）
+----------------------------------
+1. 打开 NAS 这个目录：
+   \\192.168.202.11\设计素材交付专用\素材Agent\_监控\_工具\节点安装-保存图片\
+
+2. 双击「一键安装.bat」
+
+3. 它会自动：
+   · 找到这台电脑的 ComfyUI 目录（优先问正在运行的 ComfyUI 进程）
+   · 把节点复制进 custom_nodes
+   · 如果原来有旧版，先备份成 .bak_时间戳
+   · 问你要不要重启 ComfyUI（重启才会加载新节点）
+
+4. 重启后验证：浏览器打开
+   http://127.0.0.1:8188/object_info/SaveImagesByName
+   返回一大段 JSON = 装好了；返回 {} = 还没生效（没重启或没装成功）
+
+找不到 ComfyUI 怎么办
+---------------------
+脚本会扫描 C~G 盘，大多数整合包都能扫到（包括秋叶包的
+X:\xxx\ComfyUI-aki-v1.x\ComfyUI\custom_nodes 结构）。
+真扫不到会提示你手动粘贴 custom_nodes 的完整路径。
+
+注意
+----
+· 这个文件夹要整体拷走，只拷 bat 会报"找不到节点文件"
+· 如果报"没写入权限"，右键 一键安装.bat -> 以管理员身份运行
+· 装完不用改任何工作流，节点类型名还是 SaveImagesByName
+· 节点参数：name（预设名字=文件夹名）、output_dir（根目录，支持 {date}）、
+  folder_mode、naming、format、quality、max_size_kb、index_padding、
+  auto_index、start_index、name_prefix、name_suffix，可选 mask 输入
+· 输出：folder、files 两个字符串，另有 images 直通（替换 SaveImage 不断下游线）
+
+文件清单
+--------
+  image_save_by_name.py   节点本体（14KB，纯标准库 + Pillow，ComfyUI 自带）
+  install_node.ps1        安装逻辑
+  一键安装.bat            双击入口
+  说明.txt                本文件

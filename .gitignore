@@ -1,0 +1,38 @@
+# 运行时数据（不入库）
+heartbeat/
+图片队列/
+视频队列/
+完成记录/
+诊断/
+_归档/
+*.html              # 看板 HTML 是每 15 秒生成的产物
+
+# 模型 / 第三方代码副本 / 依赖
+*.safetensors
+*.ckpt
+*.pt
+*.onnx
+*.whl
+ComfyUI/
+ComfyUI-core/
+wheelhouse/
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# 备份 / 临时 / 系统文件
+*.bak
+*.bak-*
+*.bak_*
+*.stale*
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 本地私有配置（如后续加密钥类文件请放这里并忽略）
+.env

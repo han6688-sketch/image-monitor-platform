@@ -1,0 +1,70 @@
+{
+  "_说明": "图片机的覆盖配置。img_local_worker.py 会把它合并到 config.json 之上，只在图片进程里生效，视频线一行都不受影响。",
+  "runtime": {
+    "kind": "image",
+    "_instance_name": "部署到图片机时把 instance_name 改成那台机器的真名（如 DESKTOP-U9INRP9），否则会和视频机共用同一个心跳文件。",
+    "instance_name": "",
+    "monitor": {
+      "enabled": false
+    }
+  },
+  "nas": {
+    "root": "\\\\192.168.202.11\\设计素材交付专用\\素材Agent\\元素库\\图片区",
+    "default_category": "灵境图片",
+    "http_share": {
+      "enabled": false
+    }
+  },
+  "image": {
+    "inbox_dir": "tmp\\img_incoming",
+    "default_workflow": "竖版",
+    "timeout": 1200,
+    "max_count": 4,
+    "category_keywords": {
+      "竖": "竖版",
+      "1080x1920": "竖版",
+      "9:16": "竖版",
+      "横": "横版",
+      "1280x720": "横版",
+      "16:9": "横版"
+    },
+    "workflows": {
+      "竖版": {
+        "file": "api_workflows\\moss_img_v_api.json",
+        "prompt_node": "25",
+        "prompt_field": "text",
+        "negative_node": "26",
+        "seed_nodes": [
+          "20",
+          "120"
+        ],
+        "seed_field": "seed",
+        "batch_node": "22",
+        "save_node": "235"
+      },
+      "横版": {
+        "file": "api_workflows\\moss_img_h_api.json",
+        "prompt_node": "227",
+        "prompt_field": "text",
+        "negative_node": "228",
+        "seed_nodes": [
+          "232"
+        ],
+        "seed_field": "seed",
+        "batch_node": "221",
+        "save_node": "236"
+      }
+    },
+    "source": {
+      "mode": "nas",
+      "nas_dir": "\\\\192.168.202.11\\设计素材交付专用\\素材Agent\\_监控\\图片队列",
+      "lingjing": {
+        "base": "https://junbo-cy.jetmobo.com",
+        "cookie_file": "state\\lingjing_cookie.txt",
+        "state_file": "state\\lingjing_seen.json",
+        "page_size": 60,
+        "max_batches": 60
+      }
+    }
+  }
+}

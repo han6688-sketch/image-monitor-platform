@@ -1,0 +1,54 @@
+{
+  "dirs": [
+    {
+      "size": 22302235,
+      "rel": "ComfyUI\\custom_nodes\\ComfyUI-Spectrum-MOSS"
+    },
+    {
+      "size": 14015,
+      "rel": "ComfyUI\\custom_nodes\\image_save_by_name.py"
+    },
+    {
+      "size": 6628111,
+      "rel": "ComfyUI\\custom_nodes\\rgthree-comfy"
+    },
+    {
+      "size": 6278467,
+      "rel": "ComfyUI\\custom_nodes\\comfyui-easy-use"
+    },
+    {
+      "rel": "ComfyUI\\custom_nodes\\save_image_custom.py",
+      "size": 6214
+    }
+  ],
+  "host": "DESKTOP-U9INRP9",
+  "files": [
+    {
+      "size": 5413698958,
+      "rel": "ComfyUI\\models\\diffusion_models\\moss_image_sft_int8_convrot.safetensors"
+    },
+    {
+      "size": 9748121532,
+      "rel": "ComfyUI\\models\\text_encoders\\qwen3.5_9b_int8_convrot.safetensors"
+    },
+    {
+      "size": 249521340,
+      "rel": "ComfyUI\\models\\vae\\flux2-vae_small.safetensors"
+    }
+  ],
+  "comfy_root": "E:\\comfyui\\ComfyUI-aki-v1.6",
+  "comfy_version": "0.47.2",
+  "fail": 0,
+  "exported_at": "2026-12-16 19:27:37",
+  "core_version": "0.47.2",
+  "wheelhouse": [
+    "blake3-1.0.8-cp311-cp311-win_amd64.whl",
+    "comfy_aimdo-0.6.0-cp39-abi3-win_amd64.whl",
+    "comfy_angle-0.1.0-py3-none-win_amd64.whl",
+    "comfy_kitchen-0.2.42-cp311-cp311-win_amd64.whl",
+    "glfw-2.10.0-py2.py27.py3.py30.py31.py32.py33.py34.py35.py36.py37.py38.py39.py310.py311.py312.py313.py314-none-win_amd64.whl",
+    "pyopengl-3.1.10-py3-none-any.whl",
+    "simpleeval-1.0.3-py3-none-any.whl",
+    "typing_extensions-4.16.0-py3-none-any.whl"
+  ]
+}

@@ -1,0 +1,1 @@
+powershell -ExecutionPolicy Bypass -File "\\192.168.202.11\设计素材交付专用\素材Agent\_监控\_工具\图片分诊部署包\分诊部署包\强行换班.ps1"

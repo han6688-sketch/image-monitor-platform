@@ -1,0 +1,80 @@
+{
+  "api": {
+    "base": "https://junbo-cy.jetmobo.com/api/video-processing/tasks",
+    "claim_path": "/claim",
+    "complete_path": "/complete",
+    "fail_path": "/fail",
+    "token": "",
+    "timeout": 20,
+    "poll_interval": 5,
+    "max_backoff": 120,
+    "upload_enabled": false,
+    "upload_path": "/upload",
+    "upload_field": "file",
+    "upload_timeout": 300
+  },
+  "comfy": {
+    "url": "http://127.0.0.1:8188",
+    "workflow": "__COMFY_ROOT__\\ComfyUI\\user\\default\\workflows\\minimax_h3_t2v-固定生成-精简版.json",
+    "output_dir": "__COMFY_ROOT__\\ComfyUI\\output",
+    "watch_dirs": [
+      "__COMFY_ROOT__\\ComfyUI\\output",
+      "\\\\192.168.202.11\\home\\3APP\\2视频素材库\\1A提示词\\输出"
+    ],
+    "prompt_node_id": "130",
+    "prompt_field": "prompt",
+    "seed_node_id": "128",
+    "randomize_seed": true,
+    "timeout": 3600,
+    "poll_interval": 3,
+    "convert": {
+      "drop_node_types": [
+        "VHS_VideoCombine"
+      ]
+    },
+    "category_as_name": true,
+    "name_node_id": "",
+    "name_field": "name",
+    "delete_source_after_move": true
+  },
+  "nas": {
+    "root": "\\\\192.168.202.11\\设计素材交付专用\\素材Agent\\元素库\\空镜\\AI生成",
+    "public_url_prefix": "",
+    "http_share": {
+      "enabled": false,
+      "host": "",
+      "port": 9000,
+      "path_prefix": "/nas-videos"
+    },
+    "default_category": "未分类",
+    "verify_size": true,
+    "retries": 3,
+    "callback_mode": "path"
+  },
+  "runtime": {
+    "instance_name": "__INSTANCE__",
+    "comfy_root": "__COMFY_ROOT__",
+    "monitor": {
+      "enabled": true,
+      "dir": "\\\\192.168.202.11\\设计素材交付专用\\素材Agent\\_监控",
+      "interval": 10
+    },
+    "comfy_args": [
+      "--listen",
+      "--preview-method",
+      "none",
+      "--reserve-vram",
+      "2.0",
+      "--cache-none"
+    ],
+    "log_dir": "logs",
+    "state_dir": "state",
+    "work_dir": "tmp",
+    "keep_local_copy": false,
+    "log_level": "INFO"
+  },
+  "queue": {
+    "pending_api": "",
+    "pending_field": ""
+  }
+}

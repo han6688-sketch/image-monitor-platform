@@ -1,0 +1,291 @@
+{
+  "217": {
+    "inputs": {
+      "seed": [
+        "230",
+        0
+      ],
+      "steps": 25,
+      "cfg": 2.5,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "223",
+        0
+      ],
+      "positive": [
+        "227",
+        0
+      ],
+      "negative": [
+        "228",
+        0
+      ],
+      "latent_image": [
+        "221",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "K采样器",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "219": {
+    "inputs": {
+      "width": 1280,
+      "height": 720,
+      "crop": "disabled",
+      "images": [
+        "226",
+        0
+      ]
+    },
+    "class_type": "easy imageScaleDown",
+    "_meta": {
+      "title": "图像缩小",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "b6deb5f5155fd400b20cce7f8644a61efdcbe098"
+    }
+  },
+  "220": {
+    "inputs": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 1,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "分辨率选择器",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "221": {
+    "inputs": {
+      "width": [
+        "220",
+        0
+      ],
+      "height": [
+        "220",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "空Latent图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "222": {
+    "inputs": {
+      "samples": [
+        "217",
+        0
+      ],
+      "vae": [
+        "229",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "223": {
+    "inputs": {
+      "warmup_steps": 7,
+      "detail_guard_steps": 1,
+      "tail_actual_steps": 1,
+      "post_guard_horizon_cap": 2,
+      "window_size": 2,
+      "flex_window": 0.5,
+      "cache_device": "main_device",
+      "error_tolerance": 1,
+      "debug": false,
+      "warn_unverified_sampler": false,
+      "model": [
+        "225",
+        0
+      ]
+    },
+    "class_type": "SpectrumMOSSImageAdaptive",
+    "_meta": {
+      "title": "Spectrum MOSS-25/2.5/er_sde/simple",
+      "aux_id": "Rkkss/ComfyUI-Spectrum-MOSS",
+      "ver": "1e5eb359160b50be02ff95d1a93f22af2947888c"
+    }
+  },
+  "224": {
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "234",
+        0
+      ]
+    },
+    "class_type": "ModelAttentionBackend",
+    "_meta": {
+      "title": "模型注意力后端",
+      "cnr_id": "comfy-core",
+      "ver": "0.42.0"
+    }
+  },
+  "225": {
+    "inputs": {
+      "double_layers": "",
+      "single_layers": "22",
+      "start_percent": 0,
+      "end_percent": 1,
+      "model": [
+        "224",
+        0
+      ]
+    },
+    "class_type": "SkipLayerGuidanceDiTSimple",
+    "_meta": {
+      "title": "跳过层引导",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.0"
+    }
+  },
+  "226": {
+    "inputs": {
+      "anything": [
+        "222",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "清理显存占用",
+      "cnr_id": "comfyui-easy-use",
+      "aux_id": "yolain/ComfyUI-Easy-Use",
+      "ver": "f141539dfea4e69ac742967d5380cf97d60c007d"
+    }
+  },
+  "227": {
+    "inputs": {
+      "text": "横版美食商业摄影与食谱排版，日系日食记清爽风格。浅色原木餐桌与柔和窗边自然散射光。画面右侧是一大碗透亮玻璃碗装的鲜虾荞麦冷面特写：棕褐色荞麦面条浸润在清亮冰凉汤汁中，表面整齐摆放三只色泽红白相间的大熟虾仁、翠绿清爽的黄瓜细丝、半个流心橙黄熟鸡蛋和薄荷叶，撒有炒熟黑白芝麻粒，一双木筷正将一缕面条夹起悬在半空。画面左侧为食谱排版：左上方是深墨绿色毛笔书法质感艺术字“鲜虾荞麦冷面”，带粗米白描边与淡绿水彩笔刷底衬；左下方一个淡米绿底双层细线圆角长方形卡片，内列四行深棕色黑体字：“鲜大虾 6只”、“荞麦面 60克”、“黄瓜丝 50克”、“水煮蛋 1个”；卡片下方有一个带白色放大镜图标的深墨绿胶囊按钮“查看教程”。背景为柔焦厨房虚化光斑，清爽通透，商业美食大片质感。",
+      "clip": [
+        "231",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "提示词",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "228": {
+    "inputs": {
+      "text": "worst quality, bad anatomy, watermark, jpeg artifact, amputee, severed hands, severed feet, twisted arms, twisted legs, multiple arms, multiple fingers, multiple thighs, oily skin. \n",
+      "clip": [
+        "231",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "负面提示词",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "229": {
+    "inputs": {
+      "vae_name": "flux2-vae_small.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "230": {
+    "inputs": {
+      "seed": 95332785585347
+    },
+    "class_type": "Seed (rgthree)",
+    "_meta": {
+      "title": "Seed (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "aux_id": "rgthree/rgthree-comfy",
+      "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+    }
+  },
+  "231": {
+    "inputs": {
+      "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+      "type": "moss_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "234": {
+    "inputs": {
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "240": {
+    "inputs": {
+      "images": [
+        "219",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "预览图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.2"
+    }
+  },
+  "242": {
+    "inputs": {
+      "name": "",
+      "output_dir": "\\\\192.168.202.11\\设计素材交付专用\\素材Agent\\元素库\\图片区",
+      "folder_mode": "按名字建子文件夹（同名归到一起）",
+      "naming": "序号（0001.png）",
+      "format": "jpg",
+      "quality": 95,
+      "index_padding": 4,
+      "auto_index": true,
+      "start_index": 1,
+      "name_prefix": "",
+      "name_suffix": "",
+      "images": [
+        "219",
+        0
+      ]
+    },
+    "class_type": "SaveImagesByName",
+    "_meta": {
+      "title": "保存图片（按名字建文件夹+序号）"
+    }
+  }
+}
